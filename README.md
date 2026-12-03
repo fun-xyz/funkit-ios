@@ -38,7 +38,9 @@ Fun signs each XCFramework it builds with its Apple Distribution identity,
 expires on 2027-11-11, and later releases are signed with its renewal from the
 same team. Each signature is timestamped, so a release still verifies after
 its certificate expires.
-`React` and `ReactNativeDependencies` keep their publisher's signature. Each
+That includes `React` and `ReactNativeDependencies`. Up to 0.1.0-rc.12 they
+kept React's self-signed "React Org" signature. Xcode remembers a framework's
+signer, so it may ask you once to accept Fun as their new signer. Each
 release also carries a GitHub build provenance attestation and a CycloneDX
 SBOM, next to its zips:
 
@@ -80,6 +82,38 @@ Versions up to 0.1.0-rc.9 were built in another repository. For those, pass
 It needs the GitHub CLI 2.102.0 or later, but no GitHub account. Offline,
 add `--custom-trusted-root trusted_root.jsonl`, saved earlier with
 `gh attestation trusted-root > trusted_root.jsonl`.
+
+## Crash symbols for React
+
+Fun strips the local symbols from `React` and `ReactNativeDependencies`.
+Without their dSYMs, a crash report or LLDB shows React's private functions
+as unnamed frames. React Native publishes the dSYMs on Maven Central. The
+release's SBOM names the React Native version to download:
+
+```sh
+v=<version>
+curl -fsSLO https://sdk-cdn.fun.xyz/funkit-swift/$v/sbom.cdx.json
+rn=$(jq -r '.components[] | select(."bom-ref" == "xcframework:React") | .version' sbom.cdx.json)
+maven=https://repo1.maven.org/maven2/com/facebook/react/react-native-artifacts/$rn/react-native-artifacts-$rn
+curl -fsSLO $maven-reactnative-core-dSYM-release.tar.gz          # React
+curl -fsSLO $maven-reactnative-dependencies-dSYM-release.tar.gz  # ReactNativeDependencies
+mkdir core deps
+tar -xzf react-native-artifacts-$rn-reactnative-core-dSYM-release.tar.gz -C core
+tar -xzf react-native-artifacts-$rn-reactnative-dependencies-dSYM-release.tar.gz -C deps
+```
+
+Each archive has one `.dSYM` per slice, under the slice's name. Check that
+the device slice's UUIDs match the frameworks your app ships:
+
+```sh
+dwarfdump --uuid core/ios-arm64/React.framework.dSYM
+dwarfdump --uuid YourApp.app/Frameworks/React.framework/React
+dwarfdump --uuid deps/ios-arm64/ReactNativeDependencies.framework.dSYM
+dwarfdump --uuid YourApp.app/Frameworks/ReactNativeDependencies.framework/ReactNativeDependencies
+```
+
+Then upload those dSYMs to your crash reporter, the same way as your app's
+own.
 
 ## Switching over outcomes
 

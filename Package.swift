@@ -13,63 +13,63 @@ import PackageDescription
 let shellFrameworks: [Target] = [
   .binaryTarget(
     name: "FunkitShell",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/FunkitShell.xcframework.zip",
-    checksum: "5c7767019b93c7ab4de0fc7812d678bb54081f438751139faa6a68595e5b1d6f"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/FunkitShell.xcframework.zip",
+    checksum: "5d81cb02b219e676bc7434944879df1622baa873589d923f6346b0ee38079827"
   ),
   .binaryTarget(
     name: "ExpoBrownfield",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ExpoBrownfield.xcframework.zip",
-    checksum: "d1c131ea88eb1f904d60742ec9be9e5c457f65ee1cfb11293a78922b05be1b53"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ExpoBrownfield.xcframework.zip",
+    checksum: "441089a18a7b790e79c86241c4da7e2615531e5a1dcdde8b0141a4416e8f66a3"
   ),
   .binaryTarget(
     name: "ExpoFileSystem",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ExpoFileSystem.xcframework.zip",
-    checksum: "8a57c2f53084b62e422b29a594f89af871c8112c329dc0a135a4a267ea2db2b6"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ExpoFileSystem.xcframework.zip",
+    checksum: "ceb27d02275da24ad31b311ec08236d62b913f517b8dc4861e4708ff15c7c7f4"
   ),
   .binaryTarget(
     name: "ExpoFont",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ExpoFont.xcframework.zip",
-    checksum: "a5e01f5882e98d3ff7d4a45acac69a0da7e5ea4b1bd72f083a0ac80640bde27e"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ExpoFont.xcframework.zip",
+    checksum: "05a34a192a3306d82f37b66d62da71b0c67c98b6386a33c622b97329d41da456"
   ),
   .binaryTarget(
     name: "ExpoModulesCore",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ExpoModulesCore.xcframework.zip",
-    checksum: "b6058cf2503bdfcb4e0c757fb54f8b3b717a03cee4511659b621d025dafd169e"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ExpoModulesCore.xcframework.zip",
+    checksum: "ff8c1a78c2aedaec46df5ecf28197afccf687e81318d1d9f8917e60967581210"
   ),
   .binaryTarget(
     name: "ExpoModulesJSI",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ExpoModulesJSI.xcframework.zip",
-    checksum: "ea90af33f62662d92928e9672494d973d68fe366ae5015be8e2d67a37943a00a"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ExpoModulesJSI.xcframework.zip",
+    checksum: "58748cb732c1155bd97a41d9bd4df7ce275d9c69f828790c6cbfb56bff0596e0"
   ),
   .binaryTarget(
     name: "ExpoModulesWorklets",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ExpoModulesWorklets.xcframework.zip",
-    checksum: "b2bb306413d3bb667792c2c8143ad695159b370bc6e2737ba99f08870b1cdbae"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ExpoModulesWorklets.xcframework.zip",
+    checksum: "56929f954d7fd4adb625ab3ef9fee0e9364bb47fee4cc1e0fc99203ce75a7a65"
   ),
   .binaryTarget(
     name: "Funkit",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/Funkit.xcframework.zip",
-    checksum: "3da5c178b8abb267c7f8142bef443ff353d386ba968b07aad86d64b9fe8d32f7"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/Funkit.xcframework.zip",
+    checksum: "a268631a20476168b7a36ae412153b77c7f254ac5db044214836be44c00ad8f4"
   ),
   .binaryTarget(
     name: "IdensicMobileSDK",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/IdensicMobileSDK.xcframework.zip",
-    checksum: "609fce75ca371fe528d256a40d1d3aed6ed4f254e7e4340803a37764be6df841"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/IdensicMobileSDK.xcframework.zip",
+    checksum: "7519e44b81f9fec405e315167bfba94f5723971495dac3486ca4d1f818b46b10"
   ),
   .binaryTarget(
     name: "React",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/React.xcframework.zip",
-    checksum: "1dc67c1ad69e4cec25f4d09bc122b83506cf23b93d77c10d96d27b91ca7eb474"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/React.xcframework.zip",
+    checksum: "e6f1f91ac66cf355e1ec3028b2f9316ecb4b9909eb83088fc3fda9978cf0cd45"
   ),
   .binaryTarget(
     name: "ReactNativeDependencies",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/ReactNativeDependencies.xcframework.zip",
-    checksum: "7647212e707fa8055ebd8664170db5796e35d93dc74faef39c09e27528f29bec"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/ReactNativeDependencies.xcframework.zip",
+    checksum: "008adaf1762190d11edd533821928be3b2c1d5adaf61d2f397107504164e326d"
   ),
   .binaryTarget(
     name: "hermesvm",
-    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.12/hermesvm.xcframework.zip",
-    checksum: "8e093066350364424570bd41e40585a95073bebf3da70876dd533af37aa041b9"
+    url: "https://sdk-cdn.fun.xyz/funkit-swift/0.1.0-rc.13/hermesvm.xcframework.zip",
+    checksum: "3bf68525ede299fb7bca713e658ace6fc10ddd4a4a46a805dda7d9572506029a"
   ),
 ]
 // END BINARY TARGETS
